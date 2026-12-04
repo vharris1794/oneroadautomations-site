@@ -147,7 +147,6 @@
   }
 
   /* ---------- Contact form (delivered to email by Web3Forms) ---------- */
-  var form = document.getElementById("leadForm");
   var interest = document.getElementById("interest");
 
   // "Get started" / "Ask about it" buttons pre-select what the visitor clicked, and the field
@@ -165,34 +164,52 @@
     });
   });
 
-  if (form) {
-    var EMAIL = "info@oneroadautomations.com";
-    var statusEl = document.getElementById("formStatus");
-    var doneEl = document.getElementById("formDone");
+  // Every form.lead-form (contact, free website check) is sent the same way
+  var EMAIL = "info@oneroadautomations.com";
+  Array.prototype.forEach.call(document.querySelectorAll("form.lead-form"), function (form) {
+    var statusEl = form.querySelector(".form-status");
+    var doneEl = form.querySelector(".form-done");
     var bodyEl = form.querySelector(".form-body");
     var submitBtn = form.querySelector('button[type="submit"]');
+    var submitLabel = submitBtn.textContent;
+    var required = Array.prototype.slice.call(form.querySelectorAll("[required]"));
 
+    // Name each field by its label text only, so the error message under it isn't read as part of the name
+    Array.prototype.forEach.call(form.querySelectorAll("label.field"), function (label, i) {
+      var span = label.querySelector("span");
+      var input = label.querySelector("input, select, textarea");
+      if (!span || !input) { return; }
+      span.id = span.id || (form.id || "form") + "-label-" + i;
+      input.setAttribute("aria-labelledby", span.id);
+    });
+
+    // Screen readers only announce a change, so a repeated message is cleared first and set on the next tick
+    var statusTimer = null;
     var setStatus = function (text, kind) {
-      statusEl.textContent = text;
+      clearTimeout(statusTimer); // a newer message always wins over a pending re-announce
       statusEl.className = "form-status" + (kind ? " " + kind : "");
+      if (statusEl.textContent === text && text) {
+        statusEl.textContent = "";
+        statusTimer = setTimeout(function () { statusEl.textContent = text; }, 50);
+      } else {
+        statusEl.textContent = text;
+      }
     };
     var val = function (name) {
       var el = form.elements[name];
       return el ? String(el.value || "").trim() : "";
     };
 
-    // Each required field explains its own problem, right under it
-    var checks = [["name", "err-name"], ["email", "err-email"], ["message", "err-message"]];
+    // Each required field explains its own problem, right under it (its .field-error sibling)
     var markFields = function () {
       var bad = [];
-      checks.forEach(function (pair) {
-        var el = form.elements[pair[0]];
-        var err = document.getElementById(pair[1]);
-        if (!el || !err) { return; }
+      required.forEach(function (el) {
+        var err = el.parentNode.querySelector(".field-error");
+        if (!err) { return; }
         var invalid = !el.checkValidity();
         err.hidden = !invalid;
         el.setAttribute("aria-invalid", invalid ? "true" : "false");
-        if (invalid) { el.setAttribute("aria-describedby", pair[1]); bad.push(el); }
+        if (invalid) { el.setAttribute("aria-describedby", err.id); bad.push(el); }
         else { el.removeAttribute("aria-describedby"); }
       });
       return bad;
@@ -217,9 +234,14 @@
 
       // Until the Web3Forms key is added, hand the answers to the visitor's email app instead.
       if (!val("access_key")) {
-        var lines = ["Name: " + val("name"), "Business: " + val("business"), "Email: " + val("email"),
-                     "Interested in: " + val("interest"), "", val("message")];
-        window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Website inquiry: " + val("interest")) +
+        var lines = [];
+        Array.prototype.forEach.call(form.elements, function (el) {
+          if (!el.name || el.type === "hidden" || el.type === "checkbox" || !String(el.value).trim()) { return; }
+          var label = el.closest("label");
+          var span = label && label.querySelector("span");
+          lines.push((span ? span.textContent.replace("*", "").trim() : el.name) + ": " + String(el.value).trim());
+        });
+        window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(val("subject") || "Website inquiry") +
                                "&body=" + encodeURIComponent(lines.join("\n"));
         setStatus("Your email app should open with your message ready to send.", "ok");
         return;
@@ -229,28 +251,37 @@
       new FormData(form).forEach(function (v, k) { data[k] = v; });
       submitBtn.disabled = true;
       submitBtn.textContent = "Sending…";
-      setStatus("", "");
+      setStatus("Sending…", "");
+
+      // Give up after 15 seconds so a stalled connection doesn't leave the button stuck on "Sending…"
+      var controller = window.AbortController ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
 
       fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(data)
+        body: JSON.stringify(data),
+        signal: controller ? controller.signal : undefined
       })
         .then(function (r) { return r.json().then(function (j) { return r.ok && j.success; }); })
         .then(function (ok) {
+          if (timer) { clearTimeout(timer); }
           if (!ok) { throw new Error("send failed"); }
+          setStatus("", "");
           bodyEl.hidden = true;
           doneEl.hidden = false;
           doneEl.setAttribute("tabindex", "-1");
           doneEl.focus();
         })
         .catch(function () {
+          if (timer) { clearTimeout(timer); }
           submitBtn.disabled = false;
-          submitBtn.textContent = "Send message";
+          submitBtn.textContent = submitLabel;
           setStatus("Sorry, your message didn't send. Please try again, or email " + EMAIL + ".", "error");
+          submitBtn.focus();
         });
     });
-  }
+  });
   // Explainer video: a clear play button over the poster; native controls take over once it starts
   var video = document.querySelector("#video video");
   var playBtn = document.querySelector("#video .video-play");
