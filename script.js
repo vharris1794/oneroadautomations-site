@@ -1,4 +1,5 @@
-/* One Road Automations — mobile nav, footer year, sample-build demo, receptionist playback.
+/* One Road Automations — mobile nav, footer year, sample-build demo, scroll scenes,
+   receptionist playback, forms and the explainer video.
    Vanilla JS, no dependencies. Everything on the page is readable without it. */
 (function () {
   "use strict";
@@ -97,6 +98,147 @@
     window.addEventListener("resize", updateBar);
     updateBar();
   }
+
+  /* ---------- Scroll scenes ---------- */
+  // One quiet pass as the page scrolls: the stage settles (laptop lid upright, phone flat), the film
+  // widens, the founder story fills in word by word, the plan prices roll up once, and one thread
+  // draws through the six steps. Reduced motion: everything is shown settled and nothing moves.
+  // The <head> adds class "js" for the starting poses; if this script never gets here, a timer
+  // there removes it again so the page settles flat (window.__scenes marks that we arrived).
+  var clamp01 = function (n) { return n < 0 ? 0 : n > 1 ? 1 : n; };
+  var stage = document.getElementById("stage");
+  var film = document.querySelector("#video .video-frame");
+  var story = document.querySelector(".founder-story");
+  var route = document.getElementById("route");
+  var stepEls = route ? Array.prototype.slice.call(route.querySelectorAll(".step")) : [];
+  var prices = document.querySelector(".pricing-grid");
+  var amounts = prices ? Array.prototype.slice.call(prices.querySelectorAll(".price-amt strong")) : [];
+  var motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var words = [];
+  var settled = false;
+
+  // Show everything in its final state and stop listening (reduced motion, now or switched on later)
+  var settle = function () {
+    settled = true;
+    if (story) { story.classList.remove("filling"); }
+    words.forEach(function (w) { w.classList.add("on"); });
+    stepEls.forEach(function (st) { st.classList.add("on"); st.style.setProperty("--f", "1"); });
+    if (stage) { stage.style.setProperty("--p", "1"); }
+    if (film) { film.style.setProperty("--v", "1"); }
+  };
+
+  if (reduceMotion) {
+    settle();
+  } else {
+    // Founder story: each word in its own span so it can fill in; the text itself is unchanged
+    if (story) {
+      Array.prototype.forEach.call(story.querySelectorAll(".read-in"), function (p) {
+        if (p.children.length) { return; } // plain text only
+        var parts = p.textContent.split(/(\s+)/);
+        p.textContent = "";
+        parts.forEach(function (part) {
+          if (!part) { return; }
+          if (/^\s+$/.test(part)) { p.appendChild(document.createTextNode(part)); return; }
+          var w = document.createElement("span");
+          w.className = "w";
+          w.textContent = part;
+          p.appendChild(w);
+          words.push(w);
+        });
+      });
+      if (words.length) { story.classList.add("filling"); }
+    }
+    var filled = 0;
+
+    // Prices roll up from zero once, the first time the plans scroll into view. Not when the visitor
+    // lands on or returns to the page part-way down (a #link, back/forward), or if they start in view.
+    var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+    var rolled = !amounts.length || !!location.hash || (nav && nav.type === "back_forward") ||
+      prices.getBoundingClientRect().top < window.innerHeight;
+    var roll = function () {
+      rolled = true;
+      var targets = amounts.map(function (el) {
+        var text = el.textContent;
+        // Screen readers get the real price while the visible digits count
+        var real = document.createElement("span");
+        real.className = "sr-only";
+        real.textContent = text;
+        el.parentNode.insertBefore(real, el);
+        el.setAttribute("aria-hidden", "true");
+        el.style.minWidth = el.getBoundingClientRect().width + "px";
+        return { el: el, real: real, n: parseInt(text.replace(/[^0-9]/g, ""), 10), prefix: text.replace(/[0-9].*$/, ""), text: text };
+      }).filter(function (t) { return t.n > 0; });
+      var start = null;
+      var dur = 900;
+      var tick = function (now) {
+        if (start === null) { start = now; }
+        var k = settled ? 1 : clamp01((now - start) / dur);
+        var e = 1 - Math.pow(1 - k, 3);
+        targets.forEach(function (t) {
+          if (k < 1) { t.el.textContent = t.prefix + Math.round(t.n * e); return; }
+          t.el.textContent = t.text;
+          t.el.style.minWidth = "";
+          t.el.removeAttribute("aria-hidden");
+          if (t.real.parentNode) { t.real.parentNode.removeChild(t.real); }
+        });
+        if (k < 1) { window.requestAnimationFrame(tick); }
+      };
+      window.requestAnimationFrame(tick);
+    };
+
+    // Each frame: read every position first, then write only the values that changed
+    var last = {};
+    var put = function (el, key, prop, value) {
+      if (last[key] !== value) { last[key] = value; el.style.setProperty(prop, value); }
+    };
+    var ticking = false;
+    var scene = function () {
+      ticking = false;
+      var vh = window.innerHeight;
+      if (settled || !vh) { return; }
+      var sr = stage && stage.getBoundingClientRect();
+      var fr = film && film.getBoundingClientRect();
+      var tr = words.length && story.getBoundingClientRect();
+      var pr = !rolled && prices.getBoundingClientRect();
+      var rr = stepEls.length && route.getBoundingClientRect();
+
+      if (sr) { put(stage, "p", "--p", clamp01(1 - (sr.top - vh * 0.12) / (vh * 0.5)).toFixed(3)); }
+      if (fr) { put(film, "v", "--v", clamp01((vh - fr.top) / (vh * 0.75)).toFixed(3)); }
+
+      if (tr) {
+        // Every word is filled by the time the story's last line is a little above the middle of the screen
+        var n = Math.round(clamp01((vh * 0.85 - tr.top) / (tr.height + vh * 0.3)) * words.length);
+        if (n !== filled) {
+          var lo = Math.min(n, filled), hi = Math.max(n, filled);
+          for (var i = lo; i < hi; i++) { words[i].classList.toggle("on", i < n); }
+          filled = n;
+        }
+      }
+
+      if (pr && pr.top < vh * 0.8) { roll(); }
+
+      if (rr) {
+        var x = clamp01((vh * 0.8 - rr.top) / (rr.height * 0.85 + vh * 0.15)) * (stepEls.length - 1);
+        stepEls.forEach(function (st, idx) {
+          var on = x > idx - 0.02 && (idx > 0 || x > 0.001);
+          if (last["on" + idx] !== on) { last["on" + idx] = on; st.classList.toggle("on", on); }
+          put(st, "f" + idx, "--f", clamp01(x - idx).toFixed(3));
+        });
+      }
+    };
+    var onScroll = function () { if (!ticking) { ticking = true; window.requestAnimationFrame(scene); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    window.addEventListener("load", onScroll);
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(onScroll); }
+    if (motionQuery) {
+      var onMotion = function (e) { if (e.matches) { settle(); } };
+      if (motionQuery.addEventListener) { motionQuery.addEventListener("change", onMotion); }
+      else if (motionQuery.addListener) { motionQuery.addListener(onMotion); }
+    }
+    scene();
+  }
+  window.__scenes = true;
 
   /* ---------- AI receptionist: play the sample conversation once ---------- */
   var chat = document.getElementById("chatDemo");
