@@ -199,7 +199,7 @@
       var sr = stage && stage.getBoundingClientRect();
       var fr = film && film.getBoundingClientRect();
       var tr = words.length && story.getBoundingClientRect();
-      var pr = !rolled && prices.getBoundingClientRect();
+      var pr = !rolled && prices && prices.getBoundingClientRect();
       var rr = stepEls.length && route.getBoundingClientRect();
 
       if (sr) { put(stage, "p", "--p", clamp01(1 - (sr.top - vh * 0.12) / (vh * 0.5)).toFixed(3)); }

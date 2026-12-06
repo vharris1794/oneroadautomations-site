@@ -363,14 +363,14 @@ button { font: inherit; color: inherit; }
 .spec .promise span { font-size: 15px; color: var(--muted); line-height: 1.45; }
 
 /* ---------- Sections ---------- */
-.section { padding: clamp(80px, 10vw, 140px) 0; }
-.section-head { max-width: 780px; margin-bottom: clamp(44px, 5.5vw, 72px); }
+.section { padding: clamp(56px, 6.5vw, 96px) 0; }
+.section-head { max-width: 780px; margin-bottom: clamp(32px, 3.6vw, 48px); }
 .section-head.center { margin-inline: auto; text-align: center; }
 .section-head.center .sub { margin-inline: auto; }
-.founder, .included, .faq-section { background: var(--studio); }
+.founder, .faq-section { background: var(--studio); }
 
 /* ---------- Film ---------- */
-.film { padding-bottom: clamp(80px, 9vw, 128px); background: linear-gradient(180deg, var(--paper) 0%, var(--paper) 30%, var(--studio) 100%); }
+.film { padding-bottom: clamp(56px, 6.5vw, 96px); }
 .film-wrap { padding-inline: 24px; }
 .video-frame {
   --v: 1;
@@ -435,12 +435,12 @@ button { font: inherit; color: inherit; }
 .addons-list strong { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* ---------- AI receptionist: the night section ---------- */
-.band { position: relative; overflow: hidden; background: var(--night); color: #fff; padding: clamp(88px, 11vw, 148px) 0; }
+.band { position: relative; overflow: hidden; background: var(--night); color: #fff; padding: clamp(64px, 8vw, 108px) 0; }
 .band::before {
   content: ""; position: absolute; top: -30%; left: -10%; width: 70%; height: 90%; pointer-events: none;
   background: radial-gradient(50% 50% at 50% 50%, rgba(31, 85, 224, .2) 0%, rgba(31, 85, 224, 0) 100%);
 }
-.band-title { position: relative; max-width: 14em; margin-bottom: clamp(44px, 5vw, 64px); }
+.band-title { position: relative; max-width: 14em; margin-bottom: clamp(32px, 4vw, 48px); }
 .band-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: clamp(44px, 7vw, 104px); align-items: start; }
 .band h2 { color: #fff; }
 .band-copy > p:first-child { margin-top: 0; }
@@ -804,6 +804,129 @@ button { font: inherit; color: inherit; }
   elevenlabs-convai { bottom: calc(56px + env(safe-area-inset-bottom)) !important; }
   /* Chat widget bubble sits bottom-left, so leave room for it beside the bar's buttons */
   .mobile-bar { padding-left: 88px; }
+}
+
+/* =====================================================================
+   Dec 6 refresh: the Lead Engine leads. Denser rhythm, the product on
+   screen in the hero, a trades bar, a navy film section, a blue-tinted
+   how-it-works.
+   ===================================================================== */
+.eyebrow { font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); margin-bottom: 16px; }
+
+/* Hero: words left, the product at work right */
+.hero { padding-top: clamp(36px, 4.5vw, 64px); background: radial-gradient(70% 60% at 85% 35%, var(--blue-50) 0%, rgba(238, 243, 254, 0) 70%), linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 55%, var(--studio) 100%); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding-bottom: clamp(36px, 4.5vw, 60px); }
+.hero-head { text-align: left; }
+.hero-head .display { max-width: none; margin-inline: 0; font-size: clamp(2.6rem, 1rem + 4.2vw, 4.6rem); }
+.hero .lede { margin: 22px 0 0; max-width: 54ch; }
+.hero .actions { justify-content: flex-start; }
+.hero .facts { justify-content: flex-start; }
+.hero .facts li:first-child { padding-left: 0; }
+
+.le-demo { --p: 1; position: relative; margin: 0; justify-self: center; width: min(420px, 100%); padding: 24px 0 8px; display: flex; flex-direction: column; align-items: center;
+  transform: translateY(calc((1 - var(--p)) * 24px)); }
+.js .le-demo { --p: 1; }
+.le-phone { position: relative; width: 290px; height: 560px; padding: 9px; background: #0C0D10; border-radius: 46px;
+  box-shadow: 0 0 0 1.5px #C4C7CD, inset 0 0 0 1px #2A2D33, var(--shadow-dev); }
+.le-phone::before { content: ""; position: absolute; z-index: 3; top: 17px; left: 50%; width: 76px; height: 22px; margin-left: -38px; background: #000; border-radius: 999px; }
+.le-screen { height: 100%; overflow: hidden; border-radius: 37px; background: #fff; display: flex; flex-direction: column; }
+.le-head { display: flex; align-items: center; gap: 10px; padding: 52px 18px 12px; border-bottom: 1px solid var(--hair); background: #FAFAFB; }
+.le-head b { display: block; font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; }
+.le-head small { display: block; font-size: 12px; color: var(--muted); }
+.le-avatar { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; font-weight: 700; font-size: 15px; }
+.le-body { display: grid; gap: 10px; align-content: start; padding: 16px 14px; }
+.le-chip { justify-self: center; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+.le-chip .icon { width: 14px; height: 14px; }
+.le-missed { background: #FDECEC; color: var(--danger); }
+.le-saved { background: #E7F6EF; color: var(--green); margin-top: 4px; }
+.le-msg { max-width: 74%; padding: 10px 13px; border-radius: 18px; font-size: 14px; line-height: 1.4; }
+.le-msg.out { justify-self: end; background: var(--blue); color: #fff; border-bottom-right-radius: 6px; }
+.le-msg.in { justify-self: start; background: #EEF0F3; color: var(--ink); border-bottom-left-radius: 6px; }
+.le-msg small { display: block; margin-top: 4px; font-size: 11px; opacity: .78; }
+
+.le-card { position: absolute; z-index: 4; display: flex; align-items: center; gap: 10px; padding: 11px 14px 11px 11px; background: rgba(255, 255, 255, .96);
+  border: 1px solid var(--hair); border-radius: 16px; box-shadow: var(--shadow); white-space: nowrap;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.le-card b { display: block; font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; }
+.le-card small { display: block; font-size: 12px; color: var(--muted); }
+.le-dot { flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: var(--blue-50); color: var(--blue); }
+.le-dot .icon { width: 16px; height: 16px; }
+.le-card.c1 { top: 150px; left: -84px; }
+.le-card.c2 { top: 318px; right: -84px; }
+.le-card.c3 { top: 440px; left: -96px; }
+.le-demo .sample-tag { margin: 18px 0 0; }
+
+/* the conversation plays once on load */
+@keyframes le-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+.js .le-body > *, .js .le-card { animation: le-in 420ms var(--ease-out) both; }
+.js .le-body > :nth-child(1) { animation-delay: 300ms; }
+.js .le-body > :nth-child(2) { animation-delay: 1000ms; }
+.js .le-body > :nth-child(3) { animation-delay: 1900ms; }
+.js .le-body > :nth-child(4) { animation-delay: 2800ms; }
+.js .le-body > :nth-child(5) { animation-delay: 3500ms; }
+.js .le-card.c1 { animation-delay: 4000ms; }
+.js .le-card.c2 { animation-delay: 4400ms; }
+.js .le-card.c3 { animation-delay: 4800ms; }
+
+/* spec: one row of four under the hero */
+.spec { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 32px; max-width: none; padding-bottom: clamp(40px, 4.5vw, 64px); }
+.spec .promise { grid-template-columns: 1fr; gap: 4px; padding: 18px 0 0; }
+
+/* Trades bar */
+.trades { background: #fff; color: var(--ink); border-top: 1px solid var(--hair); }
+.trades-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-block: 22px; }
+.trades-label { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.trades-label .icon { width: 16px; height: 16px; color: var(--blue); }
+.trades-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.trades-list li { padding: 6px 14px; border-radius: 999px; background: var(--studio); font-size: 14px; font-weight: 500; color: var(--ink-2); }
+
+/* Film: a navy screening room, so the video has somewhere to sit */
+.film { background: radial-gradient(60% 70% at 50% 100%, #1B3C86 0%, rgba(27, 60, 134, 0) 70%), #0B1A36; color: #fff; }
+.film .h2, .film .section-head h2 { color: #fff; }
+.film .sub { color: rgba(255, 255, 255, .72); }
+.film .video-frame { box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .65); }
+
+/* How it works + what's included: a soft blue room */
+.how { background: linear-gradient(180deg, var(--blue-50) 0%, #F6F9FF 100%); }
+.included { margin-top: clamp(48px, 5.5vw, 72px); padding-top: clamp(36px, 4vw, 52px); border-top: 1px solid var(--blue-100); }
+.included-title { font-size: clamp(1.4rem, 1rem + 1vw, 1.8rem); font-weight: 600; letter-spacing: -0.025em; margin-bottom: 24px; }
+.how .include-col ul { border-top-color: var(--blue-100); }
+.how .include-col li { border-bottom-color: #DFE7FA; }
+
+.faq-check { margin-top: 18px; font-size: 15px; color: var(--muted); }
+
+/* Free website check, on its own page */
+.check-page { padding-top: clamp(40px, 5vw, 72px); }
+
+@media (max-width: 1180px) {
+  .le-card.c1 { left: -56px; }
+  .le-card.c2 { right: -28px; }
+  .le-card.c3 { display: none; }
+}
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-head { text-align: center; }
+  .hero-head .display, .hero .lede { margin-inline: auto; }
+  .hero .actions, .hero .facts { justify-content: center; }
+  .hero .facts li:first-child { padding-left: 16px; }
+  .spec { grid-template-columns: 1fr 1fr; row-gap: 8px; }
+  .trades-inner { justify-content: center; text-align: center; }
+  .trades-list { justify-content: center; }
+}
+@media (max-width: 560px) {
+  .le-phone { width: 290px; height: auto; }
+  .le-screen { height: auto; }
+  .le-body { padding-bottom: 22px; }
+  .le-card { display: none !important; }
+  .le-demo { padding-top: 8px; }
+  .le-demo .sample-tag { order: 0; margin: 0 0 14px; }
+  .le-phone { order: 1; }
+  .spec { grid-template-columns: 1fr; }
+  .trades-list li { font-size: 13px; padding: 5px 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .le-body > *, .js .le-card { animation: none; }
+  .le-demo { transform: none; }
 }
 
 /* ---------- Reduced motion ---------- */
