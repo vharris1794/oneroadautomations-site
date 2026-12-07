@@ -1011,3 +1011,9 @@ button { font: inherit; color: inherit; }
   .hero-media::after { background: linear-gradient(180deg, rgba(6, 12, 26, .78) 0%, rgba(6, 12, 26, .86) 55%, rgba(6, 12, 26, .95) 100%); }
 }
 .hero--video .le-phone, .hero--video .le-card { color: var(--ink); }
+
+/* Dec 7: Website Only sits left on desktop; on phones the Lead Engine still comes first */
+@media (max-width: 900px) {
+  .price-card.featured { order: -1; border-top: 0; }
+  .pricing-grid > .price-card:first-child { border-top: 1px solid var(--hair); }
+}
