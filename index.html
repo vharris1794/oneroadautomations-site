@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="One Road Automations: every call answered, every lead followed up. Set up and run for you. $0 to start." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="theme-color" content="#FFFFFF" />
+<meta name="theme-color" content="#08101F" />
 <link rel="icon" href="img/favicon-64.png" type="image/png" />
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
 
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=20261206a" />
+<link rel="stylesheet" href="styles.css?v=20261207a" />
 
 <script type="application/ld+json">
 {
@@ -104,7 +104,15 @@
 
 <main id="main">
   <!-- ===================== HERO: the Lead Engine at work ===================== -->
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero hero--video" aria-labelledby="hero-title">
+    <!-- Background loop: free Pexels footage (Alejandro Torres, Johnny Chen, Erik Mclean); built in Marketing/explainer-video (HeroLoop) -->
+    <div class="hero-media" aria-hidden="true">
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="media/hero-loop-poster.webp?v=1" disablepictureinpicture>
+        <source src="media/hero-loop.mp4?v=1" type="video/mp4" />
+      </video>
+    </div>
+    <script>/* respect reduced motion: show the still frame instead */
+    (function () { var v = document.querySelector(".hero-video"); if (v && window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); } })();</script>
     <div class="wrap hero-grid">
       <div class="hero-head">
         <p class="eyebrow">The Lead Engine</p>
@@ -166,20 +174,20 @@
   <section class="section film" id="video" aria-labelledby="video-title">
     <div class="wrap">
       <header class="section-head center">
-        <h2 class="h2 statement" id="video-title">See how it works <span class="nowrap">in about a minute.</span></h2>
+        <h2 class="h2 statement" id="video-title">See how it works <span class="nowrap">in 40 seconds.</span></h2>
         <p class="sub">Where local trades lose leads, and how a few simple tools catch them.</p>
       </header>
     </div>
     <div class="film-wrap">
       <div class="video-frame">
         <video controls preload="none" playsinline width="1280" height="720"
-          poster="media/one-road-explainer-poster.webp?v=3"
-          aria-label="One Road Automations explainer video, about a minute long, with captions">
-          <source src="media/one-road-explainer.mp4?v=3" type="video/mp4" />
+          poster="media/one-road-explainer-v5-poster.webp?v=1"
+          aria-label="One Road Automations explainer video, 41 seconds long, with captions">
+          <source src="media/one-road-explainer-v5.mp4?v=2" type="video/mp4" />
         </video>
-        <button class="video-play" type="button" hidden aria-label="Play the video (1:03)">
+        <button class="video-play" type="button" hidden aria-label="Play the video (0:41)">
           <span class="video-play-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
-          <span class="video-duration" aria-hidden="true">1:03</span>
+          <span class="video-duration" aria-hidden="true">0:41</span>
         </button>
       </div>
     </div>
@@ -490,7 +498,7 @@
   <a class="btn btn-secondary" href="tel:+19142360677"><svg class="icon"><use href="#i-phone"/></svg>Call</a>
 </div>
 
-<script src="script.js?v=20261206a" defer></script>
+<script src="script.js?v=20261207a" defer></script>
 <!-- Voice demo (ElevenLabs). Agent settings live in ../voice-agent/; the agent only accepts this domain. -->
 <elevenlabs-convai agent-id="agent_9201m4ysq3vkf28rnbwmnr7q6mxz"></elevenlabs-convai>
 <script>/* Phones: the small pill version, so the widget doesn't cover the page or the sticky bar */

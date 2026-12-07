@@ -152,8 +152,8 @@
 
     // Prices roll up from zero once, the first time the plans scroll into view. Not when the visitor
     // lands on or returns to the page part-way down (a #link, back/forward), or if they start in view.
-    var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
-    var rolled = !amounts.length || !!location.hash || (nav && nav.type === "back_forward") ||
+    var navEntry = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+    var rolled = !amounts.length || !!location.hash || (navEntry && navEntry.type === "back_forward") ||
       prices.getBoundingClientRect().top < window.innerHeight;
     var roll = function () {
       rolled = true;
