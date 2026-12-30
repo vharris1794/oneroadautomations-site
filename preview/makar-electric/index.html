@@ -100,15 +100,15 @@ section{padding-block:var(--gap)}
 <div id="home">
 <header class="top"><div class="wrap">
   <a class="name" href="#home">Makar Electric Inc.</a>
-  <nav aria-label="Main"><a href="#work">Services</a><a href="#help">What to do first</a><a href="#visit">Hours</a><a class="btn dark" href="tel:+19144761003">Call (914) 476-1003</a></nav>
+  <nav aria-label="Main"><a href="#work">Services</a><a href="#help">What to do first</a><a href="#visit">Hours</a><a class="btn dark" href="tel:+19142452431">Call (914) 245-2431</a></nav>
 </div></header>
 <main>
 <div class="hero">
   <video src="media/hero.mp4" poster="media/hero.webp" muted loop playsinline aria-hidden="true"></video><div class="shade"></div>
   <div class="wrap">
     <h1>Panels, wiring and generators.</h1>
-    <p>Electrical repairs, upgrades and new wiring for homes and businesses in and around Tuckahoe.</p>
-    <a class="btn" href="tel:+19144761003">Call (914) 476-1003</a>
+    <p>Electrical repairs, upgrades and new wiring for homes and businesses in and around Yonkers.</p>
+    <a class="btn" href="tel:+19142452431">Call (914) 245-2431</a>
   </div>
 </div>
 
@@ -134,10 +134,10 @@ section{padding-block:var(--gap)}
 </div></section>
 
 <section id="visit"><div class="wrap visit">
-  <div><h2>Tell us what's going on</h2><p class="lead">Call with the problem and your address, and we'll let you know when we can come.</p><a class="btn dark" href="tel:+19144761003">Call (914) 476-1003</a></div>
-  <dl><dt>Hours</dt><dd>Call to check</dd><dt>Address</dt><dd>136 Sagamore Rd<br>Tuckahoe, NY 10707</dd></dl>
+  <div><h2>Tell us what's going on</h2><p class="lead">Call with the problem and your address, and we'll let you know when we can come.</p><a class="btn dark" href="tel:+19142452431">Call (914) 245-2431</a></div>
+  <dl><dt>Hours</dt><dd>Call to check</dd><dt>Mailing address</dt><dd>P.O. Box 1131<br>Yonkers, NY 10703</dd></dl>
 </div></section>
-<div class="sitefoot"><div class="wrap">Makar Electric Inc., Tuckahoe, NY</div></div>
+<div class="sitefoot"><div class="wrap">Makar Electric Inc., Yonkers, NY</div></div>
 </main></div>
 
 <aside id="owner" aria-label="Note to the owner">
@@ -196,7 +196,7 @@ const keys=Object.keys(help);
 keys.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.id='pick'+i;b.setAttribute('role','tab');b.setAttribute('aria-controls','answer');b.onclick=()=>show(i);picks.append(b)});
 function show(i){[...picks.children].forEach((b,n)=>{b.setAttribute('aria-selected',n===i);b.tabIndex=n===i?0:-1});
  const [t,s]=help[keys[i]];answer.setAttribute('aria-labelledby','pick'+i);
- answer.innerHTML='<h3>'+t+'</h3><ol>'+s.map(x=>'<li>'+x+'</li>').join('')+'</ol><a class="btn dark" href="tel:+19144761003">Call (914) 476-1003</a>'}
+ answer.innerHTML='<h3>'+t+'</h3><ol>'+s.map(x=>'<li>'+x+'</li>').join('')+'</ol><a class="btn dark" href="tel:+19142452431">Call (914) 245-2431</a>'}
 picks.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const i=(+document.activeElement.id.slice(4)+d+keys.length)%keys.length;show(i);picks.children[i].focus()});
 show(0);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,v=document.querySelector('video');
