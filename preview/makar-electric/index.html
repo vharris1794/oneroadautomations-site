@@ -141,42 +141,14 @@ section{padding-block:var(--gap)}
 </main></div>
 
 <aside id="owner" aria-label="Note to the owner">
-<section class="owner"><div class="wrap split">
-  <div>
-    <h2>This part is just for you, the owner</h2>
-    <p class="lead">I made the sample above from your Google listing and the service list on your old website. Right now makarelectric.com only shows a placeholder page, so this could go there. The site is what customers see. This is what it does for you when you're on a job and can't pick up.</p>
-    <div class="steps">
-      <div><b>You miss a call</b><span>The customer gets a text from your business right away.</span></div>
-      <div><b>They text back the problem</b><span>So they're talking to you, not calling the next electrician.</span></div>
-      <div><b>You reply when you're free</b><span>The conversation is waiting in one inbox on your phone.</span></div>
-    </div>
-    <div class="try"><a class="btn" href="tel:+19145981848">Try it: (914) 598-1848</a><span>Call, hang up, and watch for the text.</span></div>
+<section class="owner"><div class="wrap">
+  <h2>This website is free</h2>
+  <p class="lead">I made it from your Google listing and the service list on your old website. Right now makarelectric.com only shows a placeholder page, so this could go there.</p>
+  <div class="steps">
+    <div><b>Tell me what to change</b><span>Check the services, add your hours, and send any photos you want on it.</span></div>
+    <div><b>You approve it first</b><span>Nothing goes on your web address until you say it's right.</span></div>
   </div>
-  <div class="phone"><div class="screen" id="screen">
-    <div class="who">Makar Electric<span>Example conversation</span></div>
-    <div class="msg sys" style="--i:0">Missed call, 2:14 PM</div>
-    <div class="msg" style="--i:1">Hi, this is Makar Electric. Sorry we missed you, we're on a job. What can we help with?</div>
-    <div class="msg me" style="--i:2">Half my outlets stopped working this morning. Can someone come today?</div>
-    <div class="msg" style="--i:3">Yes. What's the address? I can be there after 4.</div>
-    <button class="replay" type="button">Play it again</button>
-  </div></div>
-</div></section>
-
-<section class="price"><div class="wrap split">
-  <div>
-    <h2>What it costs</h2>
-    <p class="sum" style="margin-top:28px">$297 <small>a month, website included</small></p>
-    <p class="fine">Nothing up front. Your first month is charged when it goes live. 3-month minimum, then month to month. Text and call usage is billed at cost, and your domain name is about $12 to $20 a year, in your name.</p>
-    <a class="btn dark" href="mailto:info@oneroadautomations.com?subject=Makar%20Electric%20sample%20site">Email Vincent</a>
-    <p class="fine">Or call or text Vincent Harris at <a href="tel:+19142360677">(914) 236-0677</a>. Your photos and details go in before anything goes live, and you approve it first. Not interested? Tell me and I'll take this page down.</p>
-  </div>
-  <ul class="incl">
-    <li><h3>This website</h3>Finished with your photos, hosted and kept up to date.</li>
-    <li><h3>Missed-call texts</h3>Callers you can't pick up for hear from you right away.</li>
-    <li><h3>Quote follow-up</h3>Customers who got a quote hear from you again, automatically.</li>
-    <li><h3>Review requests</h3>One tap sends a customer your Google review link.</li>
-    <li><h3>Monthly report</h3>Missed calls caught, leads and new reviews on one page.</li>
-  </ul>
+  <div class="try"><a class="btn" href="tel:+19142360677">Call Vincent: (914) 236-0677</a><span>Or email <a href="mailto:info@oneroadautomations.com?subject=Makar%20Electric%20website">info@oneroadautomations.com</a></span></div>
 </div></section>
 </aside>
 
@@ -229,9 +201,5 @@ picks.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-
 show(0);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,v=document.querySelector('video');
 if(!calm)v.play().catch(()=>{});
-const screen_=document.getElementById('screen');
-function play(){screen_.classList.remove('playing');void screen_.offsetWidth;screen_.classList.add('playing')}
-document.querySelector('.replay').onclick=play;
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){play();o.disconnect()}},{threshold:.5}).observe(screen_);
 </script>
 </body></html>
